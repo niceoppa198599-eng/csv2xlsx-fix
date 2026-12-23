@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv2xlsx-fix"
+version = "0.1.0"
+description = "Local CLI & optional Web UI to convert CSV/HTML-xls/OLE-xls/ET/ODS/XLSX into standard Unicode XLSX without Chinese garbling or leading-zero loss."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "niceoppa198599-eng"}
+]
+requires-python = ">=3.9"
+keywords = ["csv", "excel", "xlsx", "wps", "gbk", "utf-8", "big5", "encoding", "chinese"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "flask>=3.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "flask>=3.0.0",
+]
+
+[project.scripts]
+csv2xlsx-fix = "csv2xlsx_fix.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
