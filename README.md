@@ -1,5 +1,7 @@
 # csv2xlsx-fix
 
+[![Tests](https://github.com/niceoppa198599-eng/csv2xlsx-fix/actions/workflows/tests.yml/badge.svg)](https://github.com/niceoppa198599-eng/csv2xlsx-fix/actions/workflows/tests.yml)
+
 本地运行的表格防乱码转换工具：把「WPS 里正常、Excel 打开乱码」的 CSV / 伪 `.xls` / `.xls` / `.ods` / `.xlsx` 统一转换为标准 Unicode `.xlsx`，并保留 `00123` 等前导零编号。
 
 > **English Summary:** `csv2xlsx-fix` is a local, offline-first CLI (and optional Flask Web UI) tool that detects true spreadsheet formats via magic bytes and identifies Chinese text encodings (UTF-8 without BOM, UTF-8-BOM, GBK/GB18030, Big5) using common-character frequency scoring. It rewrites CSV, HTML-disguised `.xls`, OLE `.xls`/`.et` (via LibreOffice), `.ods`, and `.xlsx` files into standard Unicode `.xlsx` so Microsoft Excel opens Chinese text cleanly without garbling or stripping leading zeros like `00123`. Your files never leave your computer.
